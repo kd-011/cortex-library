@@ -235,7 +235,8 @@ after(() => temps.forEach((dir) => rmSync(dir, { recursive: true, force: true })
 function copy() {
   const dir = mkdtempSync(join(tmpdir(), 'cortex-library-'));
   temps.push(dir);
-  cpSync(ROOT, dir, { recursive: true, filter: (src) => !/\/(\.git|node_modules)$/.test(src) });
+  // verbatimSymlinks: a checkout keeps a relative link relative; cpSync would not.
+  cpSync(ROOT, dir, { recursive: true, verbatimSymlinks: true, filter: (src) => !/\/(\.git|node_modules)$/.test(src) });
   return dir;
 }
 const put = (root, path, text) => {
