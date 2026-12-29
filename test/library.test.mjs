@@ -179,6 +179,7 @@ const BAD = [
   ['a key passed as an argument', 'mcp', good.mcp({ args: ['--api-key', 'abc123'] }), /args.*key/],
   ['a key joined to an argument', 'mcp', good.mcp({ args: ['--token=abc123'] }), /args.*key/],
   ['an unpinned package', 'mcp', good.mcp({ version: 'latest' }), /version.*exact/],
+  ['a package name that is an npx option', 'mcp', good.mcp({ package: '--call' }), /server\.package/], // prettier-ignore
   ['a version range', 'mcp', good.mcp({ version: '^1.2.3' }), /version.*exact/],
   ['a key in the address', 'mcp', remote({ url: 'https://mcp.example.com/mcp?key=abc' }), /url:/],
   ['a key in the path', 'mcp', remote({ url: `https://mcp.example.com/s/${'a1b2'.repeat(8)}/mcp` }), /url:/], // prettier-ignore
@@ -190,6 +191,7 @@ const BAD = [
   ['a plugin with no commit', 'plugin', good.plugin({ commit: undefined }), /commit.*40/],
   ['an extension that is not pinned', 'extension', good.extension({ commit: 'v1' }), /commit.*40/],
   ['a repo that is not https', 'plugin', good.plugin({ repo: 'git@github.com:a/b.git' }), /repo:/],
+  ['a repo address with dot segments', 'plugin', good.plugin({ repo: 'https://github.com/a/b/../../c/d' }), /source\.repo/], // prettier-ignore
   ['a repo path that climbs', 'plugin', good.plugin({ path: '../x' }), /path:/],
   ['a plugin that says it adds nothing', 'plugin', good.plugin({}, []), /adds:/],
   ['a made-up thing it adds', 'extension', good.extension({}, ['commands']), /adds:/],
@@ -313,6 +315,12 @@ describe('the whole library', () => {
     assert.match(out, /files\/link: is a link/);
     assert.match(out, /files\/sub: an empty folder or a submodule/);
     assert.match(out, /skills\/loose\.md: not inside an item folder/);
+  });
+
+  test('a file nested too deep to read is refused, not skipped', () => {
+    const head = copy();
+    put(head, `${SKILL}/files/${`${'d'.repeat(99)}/`.repeat(3)}x.md`, 'x\n');
+    assert.match(checkTree(head).out, /nested too deep/);
   });
 
   test('a kind folder or item folder that is itself a link is refused', () => {
