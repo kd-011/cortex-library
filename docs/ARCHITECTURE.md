@@ -16,13 +16,14 @@ A git repo of folders plus a few plain Node scripts. There is no server.
 - `scripts/tree.mjs`: reads a checkout off disk without following links. <!-- src: scripts/tree.mjs -->
 - `scripts/check.mjs`: every check, including the ones that compare with a base checkout. <!-- src: scripts/check.mjs -->
 - `scripts/build-index.mjs`: writes `index.json`. <!-- src: scripts/build-index.mjs -->
-- `.github/workflows/checks.yml`: runs the checks on pull requests and on main. <!-- src: .github/workflows/checks.yml -->
+- `.github/workflows/checks.yml`: runs the checks on fork pull requests to main, and on every branch pushed to this repo. <!-- src: .github/workflows/checks.yml -->
 
 ## Data flow
 
 1. A contributor adds or changes an item folder and rebuilds the index. <!-- src: scripts/build-index.mjs -->
-2. For a fork, the workflow runs the base branch's checker over the sent files with `--submission`. For this repo's own branches and main it runs their own tests and checker. <!-- src: .github/workflows/checks.yml -->
-3. A reader takes `index.json` through `readIndex`, fetches the files it lists, runs `validateItem` on them and compares the hash. <!-- src: lib/libraryItem.mjs, lib/libraryItem.d.mts -->
+2. For a fork, `pull_request_target` takes the workflow and checker from main. The pull request as it would merge is written out with git, attributes off, and checked with `--submission`. Nothing in it is run. <!-- src: .github/workflows/checks.yml -->
+3. For this repo's own branches and main, a push runs their own tests and checker, measured against where the branch left main, or on main against the commit before. <!-- src: .github/workflows/checks.yml -->
+4. A reader takes `index.json` through `readIndex`, fetches the files it lists, runs `validateItem` on them and compares the hash. <!-- src: lib/libraryItem.mjs, lib/libraryItem.d.mts -->
 
 `validateItem({ kind, id, files })` takes every file in the folder as `{ path, bytes, link? }` and answers `{ ok, entry }` or `{ ok: false, errors }`. It does not throw. <!-- src: lib/libraryItem.mjs -->
 
@@ -40,7 +41,7 @@ A git repo of folders plus a few plain Node scripts. There is no server.
 
 Publishing is a merged pull request. The workflow has read-only permission and uses no secrets. <!-- src: .github/workflows/checks.yml -->
 
-A fork's pull request runs the workflow file from that pull request, so the reviewer, not the green tick, guards changes to the checks. <!-- src: .github/workflows/checks.yml -->
+A fork cannot supply the workflow that checks it: there is no `pull_request` trigger. It can add a workflow of its own, which the repo's Actions setting (`all_external_contributors`, not held in the repo) keeps from running until someone approves it. <!-- src: .github/workflows/checks.yml, test/library.test.mjs -->
 
 ## External services
 

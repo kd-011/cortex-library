@@ -11,7 +11,7 @@ An item never carries anyone's keys, accounts or personal data. Everything here 
 3. Run `node scripts/build-index.mjs`, then `node scripts/check.mjs`. Node 20 or newer, nothing to install.
 4. Commit the folder and `index.json`, and open a pull request. It is reviewed before it is published.
 
-A pull request from a fork that touches an item may change only item folders and `index.json`.
+A pull request from a fork is checked by the workflow and checker on `main`, whatever the fork holds, and its files are only read. One that touches an item may change only item folders and `index.json`.
 
 To update an item, raise its `version` and say what changed in `change`. An id never changes.
 
@@ -129,7 +129,9 @@ The checks catch the obvious. They do not replace reading your own files before 
 ## For maintainers
 
 - Read every item before merging, and read the pinned repo of a plugin or extension.
-- A pull request from a fork can edit the workflow that checks it. Treat any change outside item folders and `index.json` as a code change.
+- A fork cannot change the workflow or checker that checks it. It can still add a workflow of its own, so never approve a fork's workflow run. The repo's Actions setting requires that approval from every outside contributor.
+- A fork's result is the `fork` job. A change to the checks is tested by the `own` job, which runs on this repo's own branches and `main`.
+- Treat any change outside item folders and `index.json` as a code change.
 - To withdraw an item, delete its folder and add `"<folder>/<id>"` to `retired.json`. The id cannot be used again.
 
 How it is built: [docs](docs/README.md). Licence: MIT.

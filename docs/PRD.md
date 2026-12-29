@@ -21,7 +21,7 @@ People who run a Cortex and want to add or share an item. They reach it through 
 - **[shipped]** Five kinds of item, one folder each, with a documented format. <!-- src: README.md, lib/libraryItem.mjs -->
 - **[shipped]** `index.json` lists each item's name, summary, category, author, version, change note, what it can reach or run, and a content hash. <!-- src: lib/libraryItem.mjs, index.json -->
 - **[shipped]** Checks refuse changed ids, stale versions, unsafe files, unpinned code, filled-in keys, likely secrets and personal details. <!-- src: lib/libraryItem.mjs, scripts/check.mjs -->
-- **[shipped]** Pull requests from forks are checked with read-only permission, no secrets and none of their code run. <!-- src: .github/workflows/checks.yml -->
+- **[shipped]** Pull requests from forks are checked by main's workflow and checker, with read-only permission, no secrets and none of their code run. <!-- src: .github/workflows/checks.yml -->
 - **[shipped]** The check is one file with no dependencies, for Cortex to copy. <!-- src: lib/libraryItem.mjs -->
 - **[shipped]** One first item each of skill, personality, MCP server and plugin. The extension example is a test fixture only. <!-- src: index.json, test/samples/extensions/garden/item.json -->
 
