@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { hashFiles, KINDS, readIndex, validateItem } from '../lib/libraryItem.mjs';
+import { hashFiles, indexText, KINDS, readIndex, validateItem } from '../lib/libraryItem.mjs';
 import { readLibrary } from '../scripts/tree.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -346,6 +346,29 @@ describe('the whole library', () => {
 });
 
 describe('the validator and index as Cortex takes them', () => {
+  test('whatever passes the check can be read back from the index', () => {
+    const long = (n, c) => c.repeat(n);
+    const items = [
+      ['mcp', good.mcp({ args: [long(200, 'a'), long(200, 'b'), long(190, 'c')] })],
+      ['plugin', good.plugin({ repo: `https://github.com/a/${long(270, 'r')}`, path: `${long(99, 'p')}/${long(99, 'q')}` })], // prettier-ignore
+    ];
+    for (const [kind, files] of items) {
+      const out = check(kind, files);
+      assert.deepEqual(out.errors ?? [], []);
+      assert.equal(readIndex(indexText([out.entry])).ok, true, kind);
+    }
+    assert.match(errorsOf('mcp', good.mcp({ args: [1, 2, 3, 4].map(() => long(200, 'a')) })), /args/); // prettier-ignore
+  });
+
+  test('a kind it does not know is left out, not a reason to refuse the rest', () => {
+    const index = JSON.parse(readFileSync(join(ROOT, 'index.json'), 'utf8'));
+    const known = index.items.length;
+    index.items.push({ kind: 'page', id: 'weather', path: 'pages/weather' });
+    const out = readIndex(JSON.stringify(index));
+    assert.equal(out.ok, true);
+    assert.equal(out.items.length, known);
+  });
+
   test('imports nothing outside Node', () => {
     const source = readFileSync(join(ROOT, 'lib/libraryItem.mjs'), 'utf8');
     const imports = [...source.matchAll(/\bfrom\s+'([^']+)'|\bimport\(|\brequire\(/g)];
@@ -365,7 +388,7 @@ describe('the validator and index as Cortex takes them', () => {
     };
     assert.equal(bad((e) => (e.files = ['../../x'])), false);
     assert.equal(bad((e) => (e.path = 'skills/../..')), false);
-    assert.equal(bad((e) => (e.kind = 'other')), false);
+    assert.equal(bad((e) => (e.kind = 7)), false);
     assert.equal(bad((e) => (e.hash = 'none')), false);
     assert.equal(readIndex('not json').ok, false);
   });
