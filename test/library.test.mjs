@@ -412,23 +412,135 @@ describe('the validator and index as Cortex takes them', () => {
 describe('the workflow', () => {
   const dir = join(ROOT, '.github/workflows');
   const yml = () => readdirSync(dir).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
+  const job = (name) => new RegExp(`^  ${name}:\\n(?:(?:    .*)?\\n)+`, 'm').exec(yml())?.[0] ?? '';
 
   test('is read only, uses no secrets and pins its actions', () => {
     const text = yml();
     assert.match(text, /^permissions:\n  contents: read\n/m);
-    assert.ok(!/:\s*write\b|secrets\.|pull_request_target|workflow_run/.test(text));
+    assert.equal(text.match(/^ *permissions:/gm).length, 1);
+    assert.ok(!/:\s*write\b|write-all|secrets\.|workflow_run|allow-unsafe|actions\/cache/.test(text));
     const uses = [...text.matchAll(/uses:\s*(\S+)/g)].map((m) => m[1]);
     assert.ok(uses.length > 0);
     for (const action of uses) assert.match(action, /@[0-9a-f]{40}$/);
-    assert.ok(!/persist-credentials: true/.test(text));
+    assert.equal(text.match(/persist-credentials: false/g).length, uses.length);
   });
 
-  test('checks a fork with the base code and never runs what was sent', () => {
-    const text = yml();
-    assert.match(text, /node base\/scripts\/check\.mjs --root head --base base --submission/);
+  test('a fork cannot supply the workflow that checks it', () => {
+    // `pull_request`, in any spelling, reads the workflow from what was sent.
+    const code = yml().replace(/#.*$/gm, '');
+    assert.ok(!/(?<![.\w])pull_request(?![.\w])/.test(code), 'a pull_request trigger');
+    assert.match(code, /^  pull_request_target:\n    branches: \[main\]\n/m);
+    assert.match(code, /^  push:\n    branches: \['\*\*'\]\n/m);
+    assert.match(job('fork'), /if: github\.event_name == 'pull_request_target' &&/);
+    // The fork's job never checks out what was sent, nor works inside it.
+    assert.ok(!/\bref:|working-directory|node head\//.test(job('fork')));
+    assert.match(job('fork'), /node base\/scripts\/check\.mjs --root head --base base --submission\n/);
+  });
+
+  test('our own branches and main run their own tests and checker', () => {
+    assert.match(job('own'), /if: github\.event_name == 'push'\n/);
+    assert.match(job('own'), /working-directory: head\n/);
+    assert.match(job('own'), /node --test test\/\*\.test\.mjs\n +node scripts\/check\.mjs --base \.\.\/base\n/); // prettier-ignore
     // A bare `node --test` would find and run test files inside a submitted item.
-    for (const line of text.split('\n').filter((l) => l.includes('node --test')))
+    for (const line of yml().split('\n').filter((l) => l.includes('node --test')))
       assert.match(line, /node --test test\/\*\.test\.mjs/);
-    assert.ok(!/npm (ci|install|run)|npx /.test(text));
+    assert.ok(!/npm (ci|install|i|run)\b|npx /.test(yml()));
+  });
+
+  /** Runs the fork job's own script, as written, on a pull request made of these changes. */
+  function forkRun(change, { main = () => {}, env = {} } = {}) {
+    const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { encoding: 'utf8', stdio: 'pipe' }).trim(); // prettier-ignore
+    const origin = copy();
+    const workspace = mkdtempSync(join(tmpdir(), 'cortex-library-run-'));
+    temps.push(workspace);
+    const commit = (message) => {
+      git(origin, 'add', '-A');
+      git(origin, 'commit', '-qm', message);
+    };
+    git(origin, 'init', '-q', '-b', 'main');
+    commit('main');
+    git(origin, 'checkout', '-qb', 'theirs');
+    change(origin);
+    commit('theirs');
+    const sha = git(origin, 'rev-parse', 'HEAD');
+    git(origin, 'update-ref', 'refs/pull/7/head', sha);
+    git(origin, 'checkout', '-q', 'main');
+    main(origin);
+    if (git(origin, 'status', '--porcelain')) commit('main moves on');
+    execFileSync('git', ['clone', '-q', origin, join(workspace, 'base')], { stdio: 'pipe' });
+    const script = /\n        run: \|\n((?:          .*\n)+)/.exec(job('fork'))?.[1];
+    assert.ok(script, 'the fork job has no script');
+    try {
+      // `bash -e` is what GitHub runs a step with.
+      const out = execFileSync('bash', ['--noprofile', '--norc', '-e', '-c', script], { cwd: workspace, env: { ...process.env, ...env, PR: '7', SHA: sha, GITHUB_WORKSPACE: workspace }, encoding: 'utf8', stdio: 'pipe' }); // prettier-ignore
+      return { ok: true, out };
+    } catch (err) {
+      return { ok: false, out: `${err.stdout}${err.stderr}` };
+    }
+  }
+
+  const improve = (root) => {
+    edit(root, `${SKILL}/files/SKILL.md`, (t) => `${t}\nMore.\n`);
+    bump(root, '1.1.0');
+    build(root);
+  };
+  /** A script that leaves a mark if anything runs it. */
+  const tripwire = () => {
+    const at = mkdtempSync(join(tmpdir(), 'cortex-library-mark-'));
+    temps.push(at);
+    const marker = join(at, 'ran');
+    return { marker, code: `import { writeFileSync } from 'node:fs';\nwriteFileSync(${JSON.stringify(marker)}, '1');\n` }; // prettier-ignore
+  };
+
+  test('the fork job passes a good item', () => {
+    const out = forkRun(improve);
+    assert.ok(out.ok, out.out);
+    assert.match(out.out, /^ok: \d+ items$/m);
+  });
+
+  test("the fork job uses main's checker and runs nothing that was sent", () => {
+    const { marker, code } = tripwire();
+    const out = forkRun((root) => {
+      edit(root, `${SKILL}/files/SKILL.md`, (t) => `${t}\nMore.\n`);
+      for (const path of ['scripts/check.mjs', 'scripts/tree.mjs', 'scripts/build-index.mjs', 'lib/libraryItem.mjs', 'test/library.test.mjs']) // prettier-ignore
+        put(root, path, code);
+      put(root, '.github/workflows/checks.yml', 'on: pull_request\n');
+    });
+    assert.equal(out.ok, false, out.out);
+    assert.match(out.out, /meeting-notes: changed without a higher version/);
+    assert.match(out.out, /scripts\/check\.mjs: outside the item folders/);
+    assert.match(out.out, /\.github\/workflows\/checks\.yml: outside the item folders/);
+    assert.throws(() => readFileSync(marker), /ENOENT/);
+  });
+
+  test("the sent files are written out without the filters the fork's attributes name", () => {
+    const { marker } = tripwire();
+    // Stands for LFS, which GitHub's runners have configured.
+    const env = {
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'filter.probe.smudge',
+      GIT_CONFIG_VALUE_0: `touch '${marker}'; cat`,
+    };
+    const out = forkRun(
+      (root) => {
+        improve(root);
+        edit(root, '.gitattributes', (t) => `${t}skills/** filter=probe\n`);
+      },
+      { env }
+    );
+    assert.equal(out.ok, false, out.out);
+    assert.match(out.out, /\.gitattributes: outside the item folders/);
+    assert.throws(() => readFileSync(marker), /ENOENT/);
+  });
+
+  test('the fork job checks the pull request as it would merge', () => {
+    // A change main gained since the fork left it is not held against the fork.
+    const behind = forkRun(improve, { main: (root) => put(root, 'NOTES.md', 'x\n') });
+    assert.ok(behind.ok, behind.out);
+    const clash = forkRun(improve, {
+      main: (root) => edit(root, `${SKILL}/files/SKILL.md`, (t) => `${t}\nOther.\n`),
+    });
+    assert.equal(clash.ok, false, clash.out);
+    assert.doesNotMatch(clash.out, /^ok:/m);
   });
 });

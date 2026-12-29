@@ -29,6 +29,8 @@ Everything under `skills/`, `personalities/`, `mcp/`, `plugins/` and `extensions
 
 ## Traps
 
+- Never add a `pull_request` trigger: a fork would then supply the workflow that checks it. The fork job runs under `pull_request_target`, so it never runs anything from the fork's tree. <!-- src: .github/workflows/checks.yml, test/library.test.mjs -->
+- A change to the fork job cannot be tried before it merges: a pull request is checked by main's copy. <!-- src: .github/workflows/checks.yml -->
 - A bare `node --test` would find and run test files inside a submitted skill. <!-- src: .github/workflows/checks.yml, test/library.test.mjs -->
 - Test secrets are joined at run time, so no secret-shaped string is committed. <!-- src: test/library.test.mjs -->
 - The JSON parser's error quotes the file, so it is never passed on. <!-- src: lib/libraryItem.mjs -->
