@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "items": [
+    {
+      "kind": "mcp",
+      "id": "context7",
+      "path": "mcp/context7",
+      "name": "Context7",
+      "summary": "Current documentation and examples for programming libraries.",
+      "category": "coding",
+      "author": "Upstash",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "scope": "machine",
+        "runs": [
+          "npx -y @upstash/context7-mcp@4.9.20"
+        ],
+        "hosts": [],
+        "keys": [
+          "CONTEXT7_API_KEY"
+        ],
+        "adds": []
+      },
+      "hash": "sha256:2857d3d470e0fd558a3dafb45c1e8ea2bddbdc28591b14bf5e8096a3e29fc27a",
+      "files": [
+        "item.json"
+      ]
+    },
+    {
+      "kind": "personality",
+      "id": "straight-shooter",
+      "path": "personalities/straight-shooter",
+      "name": "Straight shooter",
+      "summary": "Answer first, short sentences, says when it is not sure.",
+      "category": "everyday",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "scope": "voice",
+        "runs": [],
+        "hosts": [],
+        "keys": [],
+        "adds": []
+      },
+      "hash": "sha256:040863eb119f59834767bbc17c59be0495b6ec53d4be0b6e944f89778d1281ca",
+      "files": [
+        "item.json",
+        "voice.md"
+      ]
+    },
+    {
+      "kind": "plugin",
+      "id": "commit-commands",
+      "path": "plugins/commit-commands",
+      "name": "Commit commands",
+      "summary": "Slash commands to commit, push and open a pull request.",
+      "category": "coding",
+      "author": "Anthropic",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "scope": "machine",
+        "runs": [
+          "https://github.com/anthropics/claude-plugins-official@c9308d8f85c0dd11919e9c9620743e5246980241 plugins/commit-commands"
+        ],
+        "hosts": [],
+        "keys": [],
+        "adds": [
+          "commands"
+        ]
+      },
+      "hash": "sha256:694272f9fc5d61bf69c384b0cd1a07d940e2d9a988cbbfeca8e28c1e74c6f8b5",
+      "files": [
+        "item.json"
+      ]
+    },
+    {
+      "kind": "skill",
+      "id": "meeting-notes",
+      "path": "skills/meeting-notes",
+      "name": "Meeting notes",
+      "summary": "Turns rough notes into decisions, actions and open questions.",
+      "category": "writing",
+      "author": "Cortex",
+      "version": "1.0.0",
+      "change": "First version",
+      "access": {
+        "scope": "instructions",
+        "runs": [],
+        "hosts": [],
+        "keys": [],
+        "adds": []
+      },
+      "hash": "sha256:764904a73c667b2136ece298d560b536f4210c2c3ee3f1109c7a925fa3f2af36",
+      "files": [
+        "files/SKILL.md",
+        "item.json"
+      ]
+    }
+  ]
+}

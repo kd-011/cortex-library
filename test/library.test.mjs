@@ -183,7 +183,8 @@ const BAD = [
   ['a key in the address', 'mcp', remote({ url: 'https://mcp.example.com/mcp?key=abc' }), /url:/],
   ['a key in the path', 'mcp', remote({ url: `https://mcp.example.com/s/${'a1b2'.repeat(8)}/mcp` }), /url:/], // prettier-ignore
   ['a private remote', 'mcp', remote({ url: 'https://127.0.0.1/mcp' }), /url:/],
-  ['a header with no named key', 'mcp', remote({ headers: [{ header: 'x-api-key', env: 'OTHER' }] }), /env/], // prettier-ignore
+  ['a header with no named key', 'mcp', remote({ headers: [{ header: 'x-api-key', env: 'API_KEY' }, { header: 'x-two', env: 'OTHER' }] }), /names no key/], // prettier-ignore
+  ['a key with nowhere to go', 'mcp', remote({ headers: [] }), /needs a header/],
   ['a plugin on a branch', 'plugin', good.plugin({ commit: 'main' }), /commit.*40/],
   ['a plugin on a short commit', 'plugin', good.plugin({ commit: 'abc1234' }), /commit.*40/],
   ['a plugin with no commit', 'plugin', good.plugin({ commit: undefined }), /commit.*40/],
@@ -340,6 +341,8 @@ describe('the whole library', () => {
   test('log lines cannot become workflow commands', () => {
     const head = copy();
     put(head, 'skills/meeting-notes/files/a\n::error::x.md', 'x\n');
+    // A loose file's name never reaches the validator, only the log.
+    put(head, 'skills/b\n::error::y', 'x\n');
     const { out } = checkTree(head);
     assert.ok(!/^::/m.test(out), out);
   });
@@ -387,6 +390,9 @@ describe('the validator and index as Cortex takes them', () => {
       return readIndex(JSON.stringify(index)).ok;
     };
     assert.equal(bad((e) => (e.files = ['../../x'])), false);
+    const climbs = JSON.parse(text);
+    climbs.items.find((e) => e.kind === 'skill').files = ['files/../../x'];
+    assert.equal(readIndex(JSON.stringify(climbs)).ok, false);
     assert.equal(bad((e) => (e.path = 'skills/../..')), false);
     assert.equal(bad((e) => (e.kind = 7)), false);
     assert.equal(bad((e) => (e.hash = 'none')), false);

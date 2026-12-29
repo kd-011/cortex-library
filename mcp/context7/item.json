@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "id": "context7",
+  "name": "Context7",
+  "summary": "Current documentation and examples for programming libraries.",
+  "category": "coding",
+  "author": "Upstash",
+  "version": "1.0.0",
+  "change": "First version",
+  "server": {
+    "transport": "stdio",
+    "runner": "npx",
+    "package": "@upstash/context7-mcp",
+    "version": "4.9.20",
+    "args": [],
+    "env": [
+      {
+        "name": "CONTEXT7_API_KEY",
+        "description": "Context7 key for higher rate limits, from the Context7 dashboard",
+        "secret": true,
+        "required": false
+      }
+    ]
+  }
+}

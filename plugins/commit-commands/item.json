@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "id": "commit-commands",
+  "name": "Commit commands",
+  "summary": "Slash commands to commit, push and open a pull request.",
+  "category": "coding",
+  "author": "Anthropic",
+  "version": "1.0.0",
+  "change": "First version",
+  "source": {
+    "repo": "https://github.com/anthropics/claude-plugins-official",
+    "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+    "path": "plugins/commit-commands"
+  },
+  "adds": ["commands"]
+}

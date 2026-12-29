@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "meeting-notes",
+  "name": "Meeting notes",
+  "summary": "Turns rough notes into decisions, actions and open questions.",
+  "category": "writing",
+  "author": "Cortex",
+  "version": "1.0.0",
+  "change": "First version"
+}
