@@ -14,11 +14,16 @@ const bytesOf = (path, size) =>
 
 /** Every file under one item's folder. An empty folder here means git held a submodule. */
 function itemFiles(dir, at, errors, files = [], prefix = '') {
+  // Skipping what lies deeper would publish files nothing had read.
+  if (prefix.length > 200) {
+    errors.push(`${at}: folders nested too deep`);
+    return files;
+  }
   const names = readdirSync(dir);
   if (!names.length) errors.push(`${at}${prefix ? `/${prefix.slice(0, -1)}` : ''}: an empty folder or a submodule`); // prettier-ignore
   for (const name of names) {
     // One past the limit is enough for the validator to refuse the item.
-    if (files.length > MAX_ITEM_FILES || prefix.length > 200) break;
+    if (files.length > MAX_ITEM_FILES) break;
     const full = join(dir, name);
     const found = stat(full);
     const path = `${prefix}${name}`;
