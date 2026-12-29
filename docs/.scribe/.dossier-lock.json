@@ -1,0 +1,679 @@
+{
+  "version": 1,
+  "docs": {
+    "cortex-library-agents": {
+      "claims": {
+        "2416dd217713": {
+          "text": "Test: `node --test test/*.test.mjs`, always with the path.",
+          "line": 17,
+          "specs": [
+            "package.json#scripts.test"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "package.json#scripts.test": {
+              "path": "package.json",
+              "blob": "ebe32e6e4d12b41fc3b1e2f79b96cb7d760d6eb3",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933",
+              "jsonKey": {
+                "key": "scripts.test",
+                "hash": "718d1ec627682e885f999d73ced06047bf3f48b3",
+                "value": "\"node --test test/*.test.mjs\""
+              }
+            }
+          }
+        },
+        "e4cbc656ba6d": {
+          "text": "Check the library: `node scripts/check.mjs`, with `--base <checkout of main>` to test the change rules.",
+          "line": 18,
+          "specs": [
+            "scripts/check.mjs:1-22"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "176d5fcd6a0470c9adf6ba9e8bd10f7b4f3eccb4",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933",
+              "range": {
+                "start": 1,
+                "end": 22,
+                "hash": "1c6a1028f0e6385a4c055c0fb46834da4c4a0fa1"
+              }
+            }
+          }
+        },
+        "ede944d3917f": {
+          "text": "Rebuild the index after any item change: `node scripts/build-index.mjs`.",
+          "line": 19,
+          "specs": [
+            "scripts/build-index.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/build-index.mjs": {
+              "path": "scripts/build-index.mjs",
+              "blob": "d0894a8c98f62426c4cfcc143b86445c6113767a",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "75635f151ed2": {
+          "text": "There is nothing to install, build or deploy.",
+          "line": 20,
+          "specs": [
+            "package.json"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "package.json": {
+              "path": "package.json",
+              "blob": "ebe32e6e4d12b41fc3b1e2f79b96cb7d760d6eb3",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "5b2ee0539bbc": {
+          "text": "Plain JavaScript modules with Node's own library only, no dependencies.",
+          "line": 24,
+          "specs": [
+            "package.json"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "package.json": {
+              "path": "package.json",
+              "blob": "ebe32e6e4d12b41fc3b1e2f79b96cb7d760d6eb3",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "0c928ebe03bb": {
+          "text": "`lib/libraryItem.mjs` imports only `node:` modules and reads no files, because Cortex copies it. Change `lib/libraryItem.d.mts` with it.",
+          "line": 25,
+          "specs": [
+            "lib/libraryItem.mjs:1-8"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933",
+              "range": {
+                "start": 1,
+                "end": 8,
+                "hash": "98b03e669a6d62d04a078599c6621db9abbdd1a0"
+              }
+            }
+          }
+        },
+        "240299130f89": {
+          "text": "A new kind is one more entry in `KINDS`.",
+          "line": 26,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "55475afd5dac": {
+          "text": "An error names the file and the rule, never the value found.",
+          "line": 27,
+          "specs": [
+            "lib/libraryItem.mjs:1-8",
+            "test/library.test.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933",
+              "range": {
+                "start": 1,
+                "end": 8,
+                "hash": "98b03e669a6d62d04a078599c6621db9abbdd1a0"
+              }
+            },
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "b18bd5d561946544ca7bfebe74ca1b95cd17f0f9",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "6565bff38e2f": {
+          "text": "A new rule gets a bad example in the tests that fails only because of it.",
+          "line": 28,
+          "specs": [
+            "test/library.test.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "b18bd5d561946544ca7bfebe74ca1b95cd17f0f9",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "29728699a77d": {
+          "text": "A bare `node --test` would find and run test files inside a submitted skill.",
+          "line": 32,
+          "specs": [
+            ".github/workflows/checks.yml",
+            "test/library.test.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "9ab7c1b27d4c06372887d8d5a2ed57320d5d6903",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "b18bd5d561946544ca7bfebe74ca1b95cd17f0f9",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "9a6d6a5af942": {
+          "text": "Test secrets are joined at run time, so no secret-shaped string is committed.",
+          "line": 33,
+          "specs": [
+            "test/library.test.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "test/library.test.mjs": {
+              "path": "test/library.test.mjs",
+              "blob": "b18bd5d561946544ca7bfebe74ca1b95cd17f0f9",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "f8cb02184f44": {
+          "text": "The JSON parser's error quotes the file, so it is never passed on.",
+          "line": 34,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "657828346fbe": {
+          "text": "Changing what an entry holds makes `index.json` stale. Rebuild it in the same commit.",
+          "line": 35,
+          "specs": [
+            "scripts/check.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "176d5fcd6a0470c9adf6ba9e8bd10f7b4f3eccb4",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "2c4a7e00be50": {
+          "text": "A tightened rule can fail items already published: the check runs on every item each time.",
+          "line": 36,
+          "specs": [
+            "scripts/check.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "176d5fcd6a0470c9adf6ba9e8bd10f7b4f3eccb4",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        }
+      },
+      "pinnedAt": "2026-12-29T08:28:08.866Z",
+      "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2"
+    },
+    "cortex-library-architecture": {
+      "claims": {
+        "ef3bdb65e3c2": {
+          "text": "`lib/libraryItem.mjs`: checks one item, builds and reads the index. Pure: files arrive in memory. Types beside it in `libraryItem.d.mts`.",
+          "line": 15,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "a3dd6fab2148": {
+          "text": "`scripts/tree.mjs`: reads a checkout off disk without following links.",
+          "line": 16,
+          "specs": [
+            "scripts/tree.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/tree.mjs": {
+              "path": "scripts/tree.mjs",
+              "blob": "5d43329c07344129f9d04f08e95729dc7f8ff5a2",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "1bc44b73c4c6": {
+          "text": "`scripts/check.mjs`: every check, including the ones that compare with a base checkout.",
+          "line": 17,
+          "specs": [
+            "scripts/check.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "176d5fcd6a0470c9adf6ba9e8bd10f7b4f3eccb4",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "5401923c5387": {
+          "text": "`scripts/build-index.mjs`: writes `index.json`.",
+          "line": 18,
+          "specs": [
+            "scripts/build-index.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/build-index.mjs": {
+              "path": "scripts/build-index.mjs",
+              "blob": "d0894a8c98f62426c4cfcc143b86445c6113767a",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "2fe52d0fd44b": {
+          "text": "`.github/workflows/checks.yml`: runs the checks on pull requests and on main.",
+          "line": 19,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "9ab7c1b27d4c06372887d8d5a2ed57320d5d6903",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "04e1794df6bf": {
+          "text": "A contributor adds or changes an item folder and rebuilds the index.",
+          "line": 23,
+          "specs": [
+            "scripts/build-index.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/build-index.mjs": {
+              "path": "scripts/build-index.mjs",
+              "blob": "d0894a8c98f62426c4cfcc143b86445c6113767a",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "6ad5edc1e8c1": {
+          "text": "For a fork, the workflow runs the base branch's checker over the sent files with `--submission`. For this repo's own branches and main it runs their own test...",
+          "line": 24,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "9ab7c1b27d4c06372887d8d5a2ed57320d5d6903",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "5458ad4dfb04": {
+          "text": "A reader takes `index.json` through `readIndex`, fetches the files it lists, runs `validateItem` on them and compares the hash.",
+          "line": 25,
+          "specs": [
+            "lib/libraryItem.mjs",
+            "lib/libraryItem.d.mts"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "lib/libraryItem.d.mts": {
+              "path": "lib/libraryItem.d.mts",
+              "blob": "2e361c25546e0d811dfe1db58fc1f6d34c6f7ae3",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "5150839967d8": {
+          "text": "`validateItem({ kind, id, files })` takes every file in the folder as `{ path, bytes, link? }` and answers `{ ok, entry }` or `{ ok: false, errors }`. It doe...",
+          "line": 27,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "06d8b66fd6f7": {
+          "text": "`readIndex` refuses a bad entry of a known kind and leaves out kinds it does not know, so an older reader survives a new kind.",
+          "line": 29,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "e17771e9bb95": {
+          "text": "Items live in `skills/`, `personalities/`, `mcp/`, `plugins/` and `extensions/`.",
+          "line": 33,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "07070e446e14": {
+          "text": "`index.json` is generated, sorted by path and holds no timestamp, so a stale one differs.",
+          "line": 34,
+          "specs": [
+            "lib/libraryItem.mjs",
+            "scripts/check.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "176d5fcd6a0470c9adf6ba9e8bd10f7b4f3eccb4",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "39bcde654d79": {
+          "text": "An entry's `hash` is sha256 over each file's path, length and bytes in path order. Line endings are fixed to LF so it matches on every machine.",
+          "line": 35,
+          "specs": [
+            "lib/libraryItem.mjs",
+            ".gitattributes"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            ".gitattributes": {
+              "path": ".gitattributes",
+              "blob": "6313b56c57848efce05faa7aa7e901ccfc2886ea",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "d8d7ad385b3a": {
+          "text": "`access.scope` is `instructions` (skill), `voice` (personality), `machine` (local MCP server, plugin), `remote` (remote MCP server) or `server` (extension), ...",
+          "line": 36,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "84edeee486fb": {
+          "text": "`retired.json` lists withdrawn ids. It only grows.",
+          "line": 37,
+          "specs": [
+            "scripts/check.mjs",
+            "retired.json"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "176d5fcd6a0470c9adf6ba9e8bd10f7b4f3eccb4",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "retired.json": {
+              "path": "retired.json",
+              "blob": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "aab1f7261adf": {
+          "text": "Publishing is a merged pull request. The workflow has read-only permission and uses no secrets.",
+          "line": 41,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "9ab7c1b27d4c06372887d8d5a2ed57320d5d6903",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "a2a85427da94": {
+          "text": "A fork's pull request runs the workflow file from that pull request, so the reviewer, not the green tick, guards changes to the checks.",
+          "line": 43,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "9ab7c1b27d4c06372887d8d5a2ed57320d5d6903",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "8850220846be": {
+          "text": "GitHub and GitHub Actions. The checks make no network call, so they do not prove that a pinned commit or package exists.",
+          "line": 47,
+          "specs": [
+            ".github/workflows/checks.yml",
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "9ab7c1b27d4c06372887d8d5a2ed57320d5d6903",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        }
+      },
+      "pinnedAt": "2026-12-29T08:28:08.883Z",
+      "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2"
+    },
+    "cortex-library-prd": {
+      "claims": {
+        "e765e27b2e38": {
+          "text": "**[shipped]** Five kinds of item, one folder each, with a documented format.",
+          "line": 21,
+          "specs": [
+            "README.md",
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "README.md": {
+              "path": "README.md",
+              "blob": "257ae4f1b7af3b87886031890231790a3895127d",
+              "commit": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2"
+            },
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "c379bd15fbc6": {
+          "text": "**[shipped]** `index.json` lists each item's name, summary, category, author, version, change note, what it can reach or run, and a content hash.",
+          "line": 22,
+          "specs": [
+            "lib/libraryItem.mjs",
+            "index.json"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "index.json": {
+              "path": "index.json",
+              "blob": "f4935bd7f0417d06db8d8385e96d427534bcfb66",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "2b86ae67377c": {
+          "text": "**[shipped]** Checks refuse changed ids, stale versions, unsafe files, unpinned code, filled-in keys, likely secrets and personal details.",
+          "line": 23,
+          "specs": [
+            "lib/libraryItem.mjs",
+            "scripts/check.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "scripts/check.mjs": {
+              "path": "scripts/check.mjs",
+              "blob": "176d5fcd6a0470c9adf6ba9e8bd10f7b4f3eccb4",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "f27827f876f1": {
+          "text": "**[shipped]** Pull requests from forks are checked with read-only permission, no secrets and none of their code run.",
+          "line": 24,
+          "specs": [
+            ".github/workflows/checks.yml"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            ".github/workflows/checks.yml": {
+              "path": ".github/workflows/checks.yml",
+              "blob": "9ab7c1b27d4c06372887d8d5a2ed57320d5d6903",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "50f1020146f1": {
+          "text": "**[shipped]** The check is one file with no dependencies, for Cortex to copy.",
+          "line": 25,
+          "specs": [
+            "lib/libraryItem.mjs"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "lib/libraryItem.mjs": {
+              "path": "lib/libraryItem.mjs",
+              "blob": "7e0b958430126f5e1a5b6f86c2b3811a6a194aaa",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            }
+          }
+        },
+        "cf101eaed87d": {
+          "text": "**[shipped]** One first item each of skill, personality, MCP server and plugin. The extension example is a test fixture only.",
+          "line": 26,
+          "specs": [
+            "index.json",
+            "test/samples/extensions/garden/item.json"
+          ],
+          "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2",
+          "files": {
+            "index.json": {
+              "path": "index.json",
+              "blob": "f4935bd7f0417d06db8d8385e96d427534bcfb66",
+              "commit": "02d4c69256fe34c86a9c3eca417a7e072f01c933"
+            },
+            "test/samples/extensions/garden/item.json": {
+              "path": "test/samples/extensions/garden/item.json",
+              "blob": "b514028be788eea7f5bc7c761b372a806d2370b3",
+              "commit": "23e4a195969745b90ec4c93600846f7477024f17"
+            }
+          }
+        }
+      },
+      "pinnedAt": "2026-12-29T08:28:08.894Z",
+      "head": "ac333dd7dcf17d4ccf6e76d64f78d28c6117c3b2"
+    }
+  }
+}
