@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "id": "garden",
+  "name": "Garden",
+  "summary": "A sample extension entry. The repository it names does not exist.",
+  "category": "everyday",
+  "author": "Cortex",
+  "version": "1.0.0",
+  "change": "First version",
+  "source": {
+    "repo": "https://github.com/example/cortex-ext-garden",
+    "commit": "0123456789012345678901234567890123456789"
+  },
+  "adds": ["client", "server"]
+}
